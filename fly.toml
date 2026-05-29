@@ -1,0 +1,17 @@
+# Fly.io config. Note: state is in memory, so keep exactly ONE machine running
+# and never let it auto-stop, or live games are lost.
+app = "secret-personas"
+primary_region = "ams"
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
